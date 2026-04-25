@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makarim al-Akhlaq Guide</title>
+  <style>
+    /* Added smooth scrolling to the whole page */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+<!-- START OF GUIDE -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+  #makarim-guide-wrapper {
+    --gold: #b8972a;
+    --gold-light: #d4af5a;
+    --ink: #1a1612;
+    --parchment: #f7f2e8;
+    --parchment-dark: #ede5d0;
+    --warm-grey: #6b6055;
+    --accent: #7a3b2e;
+    
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  #makarim-guide-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Grain texture overlay */
+  #makarim-guide-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* COVER */
+  #makarim-guide-wrapper .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #1a1612 0%, #2d2318 50%, #1a1612 100%);
+    color: var(--parchment);
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #makarim-guide-wrapper .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(184,151,42,0.15) 0%, transparent 70%);
+  }
+
+  #makarim-guide-wrapper .cover-ornament {
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  #makarim-guide-wrapper .cover-arabic {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    animation: fadeIn 1.5s 0.3s ease both;
+  }
+
+  #makarim-guide-wrapper .cover-subtitle-top {
+    font-size: 0.8rem;
+    letter-spacing: 0.35rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 3rem;
+    animation: fadeIn 1.5s 0.5s ease both;
+  }
+
+  #makarim-guide-wrapper .cover h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 1.5s 0.6s ease both;
+  }
+
+  #makarim-guide-wrapper .cover h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  #makarim-guide-wrapper .cover-desc {
+    font-size: 0.9rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: rgba(247,242,232,0.5);
+    max-width: 450px;
+    animation: fadeIn 1.5s 0.9s ease both;
+  }
+
+  #makarim-guide-wrapper .cover-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem auto;
+    animation: expandLine 1.5s 1.2s ease both;
+  }
+
+  #makarim-guide-wrapper .cover-source {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(184,151,42,0.7);
+    animation: fadeIn 1.5s 1.4s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandLine {
+    from { width: 0; opacity: 0; }
+    to { width: 60px; opacity: 1; }
+  }
+
+  /* INTRO */
+  #makarim-guide-wrapper .intro-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+  }
+
+  #makarim-guide-wrapper .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.35rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  #makarim-guide-wrapper .intro-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  #makarim-guide-wrapper .intro-section p {
+    color: var(--warm-grey);
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin: 0 auto 1.2rem;
+  }
+
+  #makarim-guide-wrapper .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem auto;
+    max-width: 300px;
+  }
+
+  #makarim-guide-wrapper .divider::before, 
+  #makarim-guide-wrapper .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  #makarim-guide-wrapper .divider-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* VERSES CONTAINER */
+  #makarim-guide-wrapper .verses-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 6rem;
+  }
+
+  #makarim-guide-wrapper .theme-header {
+    text-align: center;
+    padding: 4rem 0 2rem;
+    position: relative;
+  }
+
+  #makarim-guide-wrapper .theme-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--accent);
+    font-style: italic;
+    letter-spacing: 0.05rem;
+  }
+
+  #makarim-guide-wrapper .verse-card {
+    background: white;
+    border-left: 3px solid var(--gold);
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    box-shadow: 0 2px 20px rgba(26,22,18,0.06);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    scroll-margin-top: 2rem; /* Ensures the card isn't hidden by top of screen when clicked */
+  }
+
+  #makarim-guide-wrapper .verse-card:hover {
+    box-shadow: 0 6px 30px rgba(26,22,18,0.12);
+    transform: translateY(-2px);
+  }
+
+  #makarim-guide-wrapper .verse-number {
+    position: absolute;
+    top: -1px;
+    right: 2rem;
+    background: var(--gold);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 0.1rem;
+    padding: 0.25rem 0.6rem;
+    font-weight: 500;
+  }
+
+  #makarim-guide-wrapper .verse-translation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--parchment-dark);
+    padding-bottom: 1.2rem;
+  }
+
+  #makarim-guide-wrapper .verse-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,151,42,0.3);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  #makarim-guide-wrapper .verse-commentary {
+    font-size: 0.95rem;
+    color: var(--warm-grey);
+    line-height: 1.85;
+  }
+
+  #makarim-guide-wrapper .verse-commentary strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Closing */
+  #makarim-guide-wrapper .closing {
+    background: linear-gradient(160deg, #1a1612 0%, #2d2318 100%);
+    color: var(--parchment);
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+  }
+
+  #makarim-guide-wrapper .closing h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+
+  #makarim-guide-wrapper .closing p {
+    color: rgba(247,242,232,0.7);
+    max-width: 600px;
+    margin: 0 auto 1rem;
+    font-size: 1rem;
+  }
+
+  #makarim-guide-wrapper .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  #makarim-guide-wrapper .principle-pill {
+    border: 1px solid rgba(184,151,42,0.4);
+    padding: 0.7rem 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    transition: background 0.3s;
+    text-decoration: none; /* Removed underline from link */
+    display: block; /* Ensures the whole box is clickable */
+  }
+
+  #makarim-guide-wrapper .principle-pill:hover {
+    background: rgba(184,151,42,0.1);
+  }
+
+  @media (max-width: 600px) {
+    #makarim-guide-wrapper .verse-card { padding: 2rem 1.5rem; }
+    #makarim-guide-wrapper .verse-translation { font-size: 1.15rem; }
+  }
+</style>
+
+<div id="makarim-guide-wrapper">
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="cover-ornament">✦ ✦ ✦</div>
+    <div class="cover-arabic">مكارم الأخلاق</div>
+    <div class="cover-subtitle-top">Makarim al-Akhlaq</div>
+    <h1>The Art of<br><span>Noble Character</span></h1>
+    <div class="cover-desc">A universal self-management guide drawn from Supplication Twenty of the Sahifa Sajjadiya</div>
+    <div class="cover-line"></div>
+    <div class="cover-source">Imam Ali ibn Husayn Zayn al-Abidin (a.s.) · c. 7th Century</div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="section-label">About This Guide</div>
+    <h2>A Prayer as a Roadmap for Living</h2>
+    <p>Over thirteen centuries ago, a man stood in quiet contemplation and asked Allah for something most people forget to ask for, not wealth, not power, not victory over enemies but <em>noble character</em>.</p>
+    <p>Supplication Twenty of the Sahifa Sajjadiya is a masterclass in self-development, expressed as a humble petition to the Creator. Each line identifies a quality of the soul. Together, they form a complete blueprint for how to move through life with grace, dignity, and integrity.</p>
+    <p>This guide presents each theme in plain language, followed by a short commentary designed as a life-management manual for every human being regardless of background, culture, or faith.</p>
+    <div class="divider"><div class="divider-diamond"></div></div>
+  </section>
+
+  <!-- VERSES -->
+  <div class="verses-container">
+
+    <!-- THEME 1 -->
+    <div class="theme-header">
+      <div class="section-label">Part One</div>
+      <h3>The Inner Foundation: Faith, Certainty & Intention</h3>
+    </div>
+
+    <div class="verse-card" id="verse-01">
+      <div class="verse-number">01</div>
+      <div class="verse-translation">"O God, make my faith complete and let it be the most excellent of faiths."</div>
+      <div class="verse-tag">Conviction</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Grant me beliefs worth holding — firm, sincere, and life-giving.<br><br>
+        Half-hearted convictions produce half-hearted people. The person who has examined what they stand for and committed to it has a kind of inner gravity that nothing can easily shake. Start there.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-02">
+      <div class="verse-number">02</div>
+      <div class="verse-translation">"O God, make my certainty the most excellent of certainties, and my intention the most excellent of intentions."</div>
+      <div class="verse-tag">Clarity of Purpose</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me not be plagued by doubt that paralyses, and let my motivations be clean.<br><br>
+        There is a difference between healthy questioning and the anxiety that stops you from living. Ask for clarity — then act. More importantly, check <em>why</em> you do what you do. The same action done from greed and from generosity are entirely different acts. Your intention is the invisible half of everything you do.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-03">
+      <div class="verse-number">03</div>
+      <div class="verse-translation">"O God, make my deeds the most excellent of deeds."</div>
+      <div class="verse-tag">Excellence in Action</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Whatever I do, let me do it well.<br><br>
+        This is the spiritual root of mastery. The Islamic concept of <em>ihsan</em> - doing something as beautifully as it can be done: applies to cooking a meal, writing an email, raising a child, or sweeping a floor. The size of the task is irrelevant. The quality of attention you bring to it is everything.
+      </div>
+    </div>
+
+    <!-- THEME 2 -->
+    <div class="theme-header">
+      <div class="section-label">Part Two</div>
+      <h3>The Self in Relation to Others: Character & Conduct</h3>
+    </div>
+
+    <div class="verse-card" id="verse-04">
+      <div class="verse-number">04</div>
+      <div class="verse-translation">"O God, complete my good works and grant me noble moral character."</div>
+      <div class="verse-tag">Good Character</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let my actions be whole, not scattered and let my personality itself be beautiful.<br><br>
+        Many people start good things and leave them unfinished. This line asks for follow-through, completing what you begin. And beyond actions, it asks for character itself: the stable inner architecture from which all good actions naturally flow. You don't need a different action for every situation when your character is sound.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-05">
+      <div class="verse-number">05</div>
+      <div class="verse-translation">"O God, make me a good neighbour to those who live beside me."</div>
+      <div class="verse-tag">Community</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be someone people are glad to have nearby.<br><br>
+        Being a good neighbour is one of the most underrated forms of greatness.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-06">
+      <div class="verse-number">06</div>
+      <div class="verse-translation">"O God, make me a good companion to those who sit with me."</div>
+      <div class="verse-tag">Companionship</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> When people choose to spend time with me, let that time be worthwhile for them.<br><br>
+        This asks you to consider your presence as a <em>gift</em> — or a burden. Are you the person who listens, who adds energy, who leaves people feeling seen? Or do you drain the room? Being a genuinely good companion requires setting aside your own noise and showing up for others.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-07">
+      <div class="verse-number">07</div>
+      <div class="verse-translation">"O God, make me a good host to those who visit me, and a good guest to those I visit."</div>
+      <div class="verse-tag">Generosity & Grace</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me give well when I have the power to give, and receive gracefully when I am the one receiving.<br><br>
+        Two very different skills. Hosting requires generosity, attentiveness, and putting others at ease. Being a guest requires humility, gratitude, and not overstaying your welcome. Both are needed. The person who can only give but cannot receive gracefully, or only receive but never give, is incomplete.
+      </div>
+    </div>
+
+    <!-- THEME 3 -->
+    <div class="theme-header">
+      <div class="section-label">Part Three</div>
+      <h3>Mastering the Self — Dignity, Humility & the Middle Path</h3>
+    </div>
+
+    <div class="verse-card" id="verse-08">
+      <div class="verse-number">08</div>
+      <div class="verse-translation">"O God, grant me the highest degree of good conduct with my family."</div>
+      <div class="verse-tag">Home Life</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let my best self not be reserved for strangers.<br><br>
+        This is a quietly devastating ask, because most of us behave better in public than at home. The people who know us most intimately often receive our worst moods, sharpest words, and least patience. True character is who you are when no one is watching — when you're tired, when things are hard, in the kitchen at 9pm. Start there.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-09">
+      <div class="verse-number">09</div>
+      <div class="verse-translation">"O God, grant me dignity without arrogance."</div>
+      <div class="verse-tag">Dignity</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me carry myself with self-respect that does not become superiority.<br><br>
+        Dignity is about knowing your own worth. Arrogance is about forgetting everyone else's. The dignified person walks into a room without needing to diminish anyone else. They have presence without performance. They don't need applause because they are not hollow inside. This is one of the most difficult balances in human life.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-10">
+      <div class="verse-number">10</div>
+      <div class="verse-translation">"O God, grant me humility without self-abasement."</div>
+      <div class="verse-tag">Humility</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be modest without becoming a doormat.<br><br>
+        Real humility is not thinking less of yourself — it is thinking of yourself less. It is the quiet confidence of someone who doesn't need to prove anything. Self-abasement, by contrast, is a different disease: excessive apology, shrinking, people-pleasing to the point of self-erasure. Neither extreme serves you or the people around you.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-11">
+      <div class="verse-number">11</div>
+      <div class="verse-translation">"O God, grant me the highest station in society while making me the lowest of myself in my own eyes."</div>
+      <div class="verse-tag">Inner Scale</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me rise in the world while staying small in my own estimation.<br><br>
+        This is paradoxical wisdom: the more influence and respect you gain, the more carefully you should guard against ego. History's greatest leaders were known for this quality. The person most aware of their own flaws is least likely to abuse power. Keep your inner critic honest and your outer ambition clean.
+      </div>
+    </div>
+
+    <!-- THEME 4 -->
+    <div class="theme-header">
+      <div class="section-label">Part Four</div>
+      <h3>The Tongue — Words, Truth & Silence</h3>
+    </div>
+
+    <div class="verse-card" id="verse-12">
+      <div class="verse-number">12</div>
+      <div class="verse-translation">"O God, complete my faith through giving generously from what I possess."</div>
+      <div class="verse-tag">Generosity</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me not hoard what could be shared.<br><br>
+        Generosity is not only about money. You can be generous with your time, your knowledge, your attention, your encouragement, your network, your forgiveness. Every resource you have can be circulated or hoarded. The generous person understands that what they hold tightly rots, and what they release freely multiplies.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-13">
+      <div class="verse-number">13</div>
+      <div class="verse-translation">"O God, let me speak truthfully in both anger and in contentment."</div>
+      <div class="verse-tag">Truthfulness</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me not lie when I am upset, and let me not lie to please.<br><br>
+        Two very different temptations: in anger, we exaggerate, we wound with words, we say things we don't mean. In contentment, we soften truths to avoid conflict, to be liked. Both are forms of dishonesty. The person who speaks the same truth whether they are furious or at peace is extraordinarily trustworthy.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-14">
+      <div class="verse-number">14</div>
+      <div class="verse-translation">"O God, restrain me from speaking what it is not necessary to speak."</div>
+      <div class="verse-tag">The Art of Silence</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Protect me from unnecessary words.<br><br>
+        Most conflicts in human relationships are caused by words that didn't need to be said. Most regrets involve something spoken rather than something left unspoken. The wise person has a filter between their thoughts and their mouth — not because they suppress themselves, but because they understand that not every truth needs to be voiced. Silence is often the most powerful speech.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-15">
+      <div class="verse-number">15</div>
+      <div class="verse-translation">"O God, grant me a goodly opinion of all people."</div>
+      <div class="verse-tag">Charity of Interpretation</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me assume the best of others unless proven otherwise.<br><br>
+        This is not naivety. It is the choice to extend trust as a starting position rather than suspicion. When you interpret others charitably, you free yourself from the exhausting work of constant vigilance and judgment. You also create the conditions in which people tend to rise to the level of your expectations.
+      </div>
+    </div>
+
+    <!-- THEME 5 -->
+    <div class="theme-header">
+      <div class="section-label">Part Five</div>
+      <h3>Hardship, Anger & Forgiveness</h3>
+    </div>
+
+    <div class="verse-card" id="verse-16">
+      <div class="verse-number">16</div>
+      <div class="verse-translation">"O God, let me guard against being hasty, and protect me from haste in all my affairs."</div>
+      <div class="verse-tag">Patience</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Keep me from rushing when slowness would serve me better.<br><br>
+        Urgency is often manufactured. Most situations that feel like they require an immediate response do not. The email can wait. The confrontation can be slept on. Impulsivity is the enemy of both wisdom and relationships. Train yourself to pause — even just a breath — before acting from heat.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-17">
+      <div class="verse-number">17</div>
+      <div class="verse-translation">"O God, make me forbearing toward those who wrong me."</div>
+      <div class="verse-tag">Forbearance</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> When I am treated badly, let me not immediately retaliate.<br><br>
+        Forbearance is the ability to absorb difficulty without breaking — and without immediately striking back. This is not passivity. It is strength in reserve. The person who can choose not to react is more powerful than the person who always does. It also buys you time to respond wisely rather than emotionally.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-18">
+      <div class="verse-number">18</div>
+      <div class="verse-translation">"O God, grant me pardon for those who are unjust toward me, and let me forgive those who wrong me."</div>
+      <div class="verse-tag">Forgiveness</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me release the hold that grudges have over me.<br><br>
+        Forgiveness is widely misunderstood. It does not mean what was done to you was acceptable. It means you refuse to let someone else's bad action continue to occupy real estate in your mind and soul. The person who cannot forgive is still chained to their offender. Forgiveness is ultimately something you do for yourself.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-19">
+      <div class="verse-number">19</div>
+      <div class="verse-translation">"O God, protect me from wronging those who have wronged me."</div>
+      <div class="verse-tag">Justice Over Revenge</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Even when I have been hurt, do not let me become the aggressor.<br><br>
+        This acknowledges that when we are wounded, we are at our most dangerous — because our actions now feel <em>justified</em>. The cycle of harm almost always begins with someone who felt they had the right to retaliate. Refusing to become what hurt you is one of the highest forms of personal integrity.
+      </div>
+    </div>
+
+    <!-- THEME 6 -->
+    <div class="theme-header">
+      <div class="section-label">Part Six</div>
+      <h3>Community, Gratitude & the Long View</h3>
+    </div>
+
+    <div class="verse-card" id="verse-20">
+      <div class="verse-number">20</div>
+      <div class="verse-translation">"O God, enable me to help those who struggle in hardship, and to assist the oppressed."</div>
+      <div class="verse-tag">Service</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Make me someone who uses whatever capacity I have to reduce suffering in the world.<br><br>
+        This is where personal development turns outward. Every quality developed so far — patience, dignity, honesty, generosity — becomes most meaningful when directed toward someone who needs it. The person who works only on themselves and never gives that work back to the world has missed the final step.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-21">
+      <div class="verse-number">21</div>
+      <div class="verse-translation">"O God, grant me ease in giving away what I have earned through hard work."</div>
+      <div class="verse-tag">Non-Attachment</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me not become attached to what I build, to the point where I cannot share it.<br><br>
+        We tend to value most what we worked hardest for. This is natural — but it can become a trap. The person who has sweated for something and then cannot let any of it go has confused their self-worth with their possessions or achievements. Non-attachment is not poverty. It is freedom.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-22">
+      <div class="verse-number">22</div>
+      <div class="verse-translation">"O God, inspire me with gratitude for Your blessings upon me in good times and in difficulty."</div>
+      <div class="verse-tag">Gratitude</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be thankful not only when life is easy, but also when it is not.<br><br>
+        Gratitude in good times is pleasant and easy. Gratitude in difficulty is a skill — and one that research consistently shows is among the most powerful predictors of psychological resilience. The person who can find something real to appreciate even on a hard day has access to a form of inner stability that comfort alone can never provide.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-23">
+      <div class="verse-number">23</div>
+      <div class="verse-translation">"O God, let me hold tightly to reverence in all my affairs, small and large."</div>
+      <div class="verse-tag">Consistency</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let my standards not change depending on whether anyone is watching or whether the stakes are high.<br><br>
+        Character is revealed in the small moments, not the grand ones. How you treat a waiter tells more about you than how you behave in a boardroom. The person who is consistent in small things is the only person who can truly be trusted in large ones.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-24">
+      <div class="verse-number">24</div>
+      <div class="verse-translation">"O God, make me devoted to the elderly, and tender toward the young."</div>
+      <div class="verse-tag">Intergenerational Respect</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me honor those who came before me and protect those who come after.<br><br>
+        This is a posture toward time itself. The elderly carry wisdom, memory, and the accumulated weight of having lived. The young carry potential, freshness, and the future. A society that dismisses either is impoverished. The person who can sit with both — patiently, warmly — is a bridge across time.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-25">
+      <div class="verse-number">25</div>
+      <div class="verse-translation">"O God, grant me the ability to leave off what does not concern me, and to engage fully in what does."</div>
+      <div class="verse-tag">Focus</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Free me from endless distraction and give me the clarity to know what actually requires my attention.<br><br>
+        In an age of infinite information and noise, this line could not be more urgent. Most of the things that occupy our attention on any given day have no real bearing on our lives. Learning to distinguish what is truly your business from what is merely stimulating is a liberating skill.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-26">
+      <div class="verse-number">26</div>
+      <div class="verse-translation">"O God, grant me the best of what my life has remaining, and let its end be the most excellent of ends."</div>
+      <div class="verse-tag">The Long View</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let whatever time I have left be well spent — and let my final chapter be one I am not ashamed of.<br><br>
+        This is a profound act of forward-thinking. It asks you to consider not just today, but the arc of your life. What do you want to have stood for? The person who keeps the end in view tends to make better decisions in the middle.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-27">
+      <div class="verse-number">27</div>
+      <div class="verse-translation">"O God, make the surplus of my life a provision for good, and do not make living longer a source of more evil for me."</div>
+      <div class="verse-tag">Purpose Over Duration</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> If I am given more time, let that time be filled with something worthwhile.<br><br>
+        Long life is not inherently a blessing. A long life poorly lived is a long suffering — for the person and for those around them. What matters is not how long you live but what you do with the living. Ask yourself regularly: if I had one more year, what would I do differently? Then do it now.
+      </div>
+    </div>
+
+    <!-- THEME 7 -->
+    <div class="theme-header">
+      <div class="section-label">Part Seven</div>
+      <h3>The World & Its Hold — Desire, Contentment & Distraction</h3>
+    </div>
+
+    <div class="verse-card" id="verse-28">
+      <div class="verse-number">28</div>
+      <div class="verse-translation">"O God, do not make this worldly life my greatest concern, nor the extent of my knowledge."</div>
+      <div class="verse-tag">Priorities</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Don't let me be so consumed by earthly survival and accumulation that it becomes the whole of my existence.<br><br>
+        There is nothing wrong with caring for your material life — but when it becomes the <em>primary</em> measure of your success, something has gone wrong. The person whose main anxiety is always about money or status has handed their inner life to forces outside themselves.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-29">
+      <div class="verse-number">29</div>
+      <div class="verse-translation">"O God, grant me contentment with what You have apportioned for me, and make me satisfied with my provision."</div>
+      <div class="verse-tag">Contentment</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me make peace with what I have been given, rather than living in chronic want.<br><br>
+        Contentment is not laziness or resignation — it is a radical act of presence. It says: <em>what I have right now is enough to live fully with</em>. The person who cannot be content until a future condition is met will never be content.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-30">
+      <div class="verse-number">30</div>
+      <div class="verse-translation">"O God, make me not covetous of what You have given to others."</div>
+      <div class="verse-tag">Non-Covetousness</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Free me from the poison of wanting what belongs to someone else.<br><br>
+        Covetousness is different from aspiration. Aspiration says: <em>I would like to build something like that.</em> Covetousness says: <em>Why do they have it and not me?</em> Social media exposes us to a global highlight reel; guard this doorway carefully.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-31">
+      <div class="verse-number">31</div>
+      <div class="verse-translation">"O God, do not let me be deceived by the glitter and embellishments of this world."</div>
+      <div class="verse-tag">Deception of the World</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me see through surfaces and not be captivated by what merely looks appealing.<br><br>
+        The world is extraordinarily good at packaging things in ways that appear more fulfilling than they are. The person who chases glitter discovers it is always just ahead of them. Discernment is the ability to distinguish between what genuinely nourishes and what merely dazzles.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-32">
+      <div class="verse-number">32</div>
+      <div class="verse-translation">"O God, do not let my desires overpower me, and do not let me become a servant to my own appetites."</div>
+      <div class="verse-tag">Desire & the Soul</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be the master of my cravings rather than their prisoner.<br><br>
+        Every tradition of wisdom recognizes the same truth: the unexamined, indulged self becomes a tyrant. Appetite, once given everything it wants, does not become satisfied. It grows. The person who learns to delay, to choose, to sometimes say <em>not yet</em> — has real freedom.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-33">
+      <div class="verse-number">33</div>
+      <div class="verse-translation">"O God, do not make me spend my life in that which I was not created for."</div>
+      <div class="verse-tag">Right Use of Time</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Protect me from wasting my life on the trivial.<br><br>
+        This requires you to keep asking the most important question: <em>What am I actually here for?</em> When you have a sense of what your life is meant to be <em>about</em>, you can identify what is a worthy use of your time. Busyness and purposeful living are very different things.
+      </div>
+    </div>
+
+    <!-- THEME 8 -->
+    <div class="theme-header">
+      <div class="section-label">Part Eight</div>
+      <h3>Diseases of the Heart — Envy, Pride & Self-Delusion</h3>
+    </div>
+
+    <div class="verse-card" id="verse-34">
+      <div class="verse-number">34</div>
+      <div class="verse-translation">"O God, cleanse my heart of envy toward any of Your creation."</div>
+      <div class="verse-tag">Envy</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Remove from me the bitterness that rises when others flourish.<br><br>
+        Envy is the only vice with no pleasure attached to it — it consists entirely of pain. It is a silent corrosive acid in the soul, felt most sharply at the moments when you should be happiest for someone. Recognising it honestly is the beginning of freeing yourself from it.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-35">
+      <div class="verse-number">35</div>
+      <div class="verse-translation">"O God, empty my heart of all hidden malice and ill-will toward others."</div>
+      <div class="verse-tag">Malice</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me carry no secret resentment that poisons me from within.<br><br>
+        Malice is old anger that has settled into the bones and become a permanent orientation toward someone. It is the wish that things go badly for them. Emptying it is not about absolving anyone — it is about freeing yourself.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-36">
+      <div class="verse-number">36</div>
+      <div class="verse-translation">"O God, protect me from self-admiration and from being pleased with myself in ways that lead to ruin."</div>
+      <div class="verse-tag">Conceit</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Don't let me become so impressed with myself that I stop growing.<br><br>
+        Self-confidence is healthy. Self-admiration — the belief that you have arrived, that your current understanding is final — is a slow death of the mind. The moment you begin to admire yourself excessively, you stop improving.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-37">
+      <div class="verse-number">37</div>
+      <div class="verse-translation">"O God, remove from me all pride and haughtiness."</div>
+      <div class="verse-tag">Arrogance</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Strip from me the tendency to look down on others.<br><br>
+        Pride and haughtiness share a common root: the belief that there exists a hierarchy of human worth, and that you sit near its top. The arrogant person cannot learn from those they have dismissed, and cannot lead people they fundamentally don't respect.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-38">
+      <div class="verse-number">38</div>
+      <div class="verse-translation">"O God, make me aware of my own faults, and protect me from delusion about my state."</div>
+      <div class="verse-tag">Self-Knowledge</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me see myself clearly — not as I wish I were, but as I actually am.<br><br>
+        Self-delusion is the most common form of human suffering, and the hardest to treat — because the person experiencing it does not know they have it. The person who sees themselves accurately has a decisive advantage in every area of life.
+      </div>
+    </div>
+
+    <!-- THEME 9 -->
+    <div class="theme-header">
+      <div class="section-label">Part Nine</div>
+      <h3>Sincerity — Showing Off, Hidden Motivations & the Private Self</h3>
+    </div>
+
+    <div class="verse-card" id="verse-39">
+      <div class="verse-number">39</div>
+      <div class="verse-translation">"O God, let my actions not be tainted by the desire to be seen and praised by others."</div>
+      <div class="verse-tag">Sincerity</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me do good things because they are good — not because someone is watching.<br><br>
+        The Islamic concept of <em>riya</em> — showing off, or performing goodness for an audience — is considered one of the subtlest corruptions of character. The person who volunteers or speaks up for justice while secretly craving applause has confused performance with virtue.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-40">
+      <div class="verse-number">40</div>
+      <div class="verse-translation">"O God, make me the same person in private as I am in public."</div>
+      <div class="verse-tag">Public & Private Self</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let there be no gap between the person others see and the person I actually am.<br><br>
+        Integrity, at its most basic, means integration — the private self and the public self are one. The person who behaves the same way whether observed or not has an extraordinary simplicity and ease — they have nothing to manage, nothing to protect.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-41">
+      <div class="verse-number">41</div>
+      <div class="verse-translation">"O God, grant me sincerity in all my acts — small and great, hidden and apparent."</div>
+      <div class="verse-tag">Pure Motivation</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let my reasons for doing things be clean, consistently, all the way down.<br><br>
+        We can do something genuinely generous and simultaneously hope it impresses someone. The aim here is not perfection — it is an honest, continuous effort to purify the <em>why</em> behind the <em>what</em>.
+      </div>
+    </div>
+
+    <!-- THEME 10 -->
+    <div class="theme-header">
+      <div class="section-label">Part Ten</div>
+      <h3>Knowledge, Wisdom & the Proper Use of the Mind</h3>
+    </div>
+
+    <div class="verse-card" id="verse-42">
+      <div class="verse-number">42</div>
+      <div class="verse-translation">"O God, do not let my knowledge become a means of pride, and let it not make me arrogant over others."</div>
+      <div class="verse-tag">Knowledge Without Arrogance</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let what I learn make me more open, not more closed.<br><br>
+        Education is supposed to make you more humble, because the more you learn, the more clearly you see how much remains unknown. True learning makes you gentler, more curious, more capable of sitting with uncertainty.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-43">
+      <div class="verse-number">43</div>
+      <div class="verse-translation">"O God, grant me beneficial knowledge and protect me from knowledge that does not benefit."</div>
+      <div class="verse-tag">Beneficial Knowledge</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Not all information is worth holding. Help me know the difference.<br><br>
+        Information that is accurate but irrelevant, knowledge that satisfies curiosity but changes nothing: these crowd out the things worth knowing. Useful knowledge changes how you live, how you treat people, how you understand yourself.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-44">
+      <div class="verse-number">44</div>
+      <div class="verse-translation">"O God, grant me sound judgment and the wisdom to act rightly in all situations."</div>
+      <div class="verse-tag">Sound Judgment</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Give me not only the ability to know what is right, but the discernment to apply it in the moment.<br><br>
+        Wisdom is not information — it is the ability to read a situation clearly and respond appropriately. The person with sound judgment doesn't need a rulebook for every situation; they have developed an inner compass.
+      </div>
+    </div>
+
+    <!-- THEME 11 -->
+    <div class="theme-header">
+      <div class="section-label">Part Eleven</div>
+      <h3>The Body — Health, Faculties & the Proper Use of What We Are Given</h3>
+    </div>
+
+    <div class="verse-card" id="verse-45">
+      <div class="verse-number">45</div>
+      <div class="verse-translation">"O God, grant me good health in my body, strength in my limbs, and soundness in my religion and worldly affairs."</div>
+      <div class="verse-tag">Health</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be physically well enough to do what I am here to do.<br><br>
+        Health is asked for not as an end in itself but as a means. You cannot serve, learn, love, or create at your fullest capacity if your body is neglected. Physical wellbeing is not vanity — it is stewardship.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-46">
+      <div class="verse-number">46</div>
+      <div class="verse-translation">"O God, let my eyes be used only for that which is wholesome, and my hearing for that which benefits."</div>
+      <div class="verse-tag">Right Use of Faculties</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let what I choose to see and hear be worth seeing and hearing.<br><br>
+        We have unlimited access to content — and very little training in choosing it wisely. What you repeatedly look at and listen to shapes your mind, your emotions, and your character over time. You become, slowly, what you attend to.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-47">
+      <div class="verse-number">47</div>
+      <div class="verse-translation">"O God, direct my hands toward what is good, and restrain them from what causes harm."</div>
+      <div class="verse-tag">Actions of the Hands</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let what I do with my hands — my labor, my acts, my touch — build rather than destroy.<br><br>
+        Hands are the instrument of making things real. The text you send, the food you prepare, the door you hold open — all of these pass through your hands. Make them count.
+      </div>
+    </div>
+
+    <!-- THEME 12 -->
+    <div class="theme-header">
+      <div class="section-label">Part Twelve</div>
+      <h3>Protection & Endings</h3>
+    </div>
+
+    <div class="verse-card" id="verse-48">
+      <div class="verse-number">48</div>
+      <div class="verse-translation">"O God, save me from keeping company with those who draw me toward corruption and heedlessness."</div>
+      <div class="verse-tag">Bad Company</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Protect me from friendships and environments that make me worse.<br><br>
+        The people you surround yourself with are not neutral. Every relationship either raises or lowers your floor. Some environments and some people, consistently over time, pull you toward your worst self. Others lift you toward your best.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-49">
+      <div class="verse-number">49</div>
+      <div class="verse-translation">"O God, protect me from the evil of my own soul, for my soul is indeed inclined toward wrongdoing unless You guide it."</div>
+      <div class="verse-tag">Protection from the Self</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> I acknowledge that my greatest adversary is often my own unchecked self.<br><br>
+        It requires a particular kind of courage to say: the problem is not always outside me. My impulses, my rationalizations, my self-justifications — these are where most of the damage originates. Accountability begins here.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-50">
+      <div class="verse-number">50</div>
+      <div class="verse-translation">"O God, do not make me a burden to any of Your creation, and do not make anyone a source of harm to me."</div>
+      <div class="verse-tag">Not Burdening Others</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me carry my own weight — and be protected from those who would harm me.<br><br>
+        Independence of spirit — not needing to drain others to sustain yourself — is a form of generosity. The person who is always consuming — emotionally, financially, energetically — exhausts those around them. 
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-51">
+      <div class="verse-number">51</div>
+      <div class="verse-translation">"O God, make the conclusion of my life the most excellent of its stages, and my final day the best of my days."</div>
+      <div class="verse-tag">A Good Ending</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me not peak early. Let the later chapters of my life be the richest ones.<br><br>
+        This is a prayer against the tragedy of a life that burns bright and ends poorly. Many people do their most important growing in their later years, when vanity has faded and what truly matters has become clear.
+      </div>
+    </div>
+
+    <!-- THEME 13 -->
+    <div class="theme-header">
+      <div class="section-label">Part Thirteen</div>
+      <h3>Reliance — Letting Go of the Illusion of Control</h3>
+    </div>
+
+    <div class="verse-card" id="verse-53">
+      <div class="verse-number">53</div>
+      <div class="verse-translation">"O God, make me truly reliant upon You — placing my trust not in my own strength alone, but in Your ultimate power."</div>
+      <div class="verse-tag">Reliance · Tawakkul</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me stop trying to carry everything alone.<br><br>
+        Tawakkul — the Islamic concept of deep reliance on God — is widely misunderstood as passivity. It means: <em>act fully, plan carefully, do your best — and then release the outcome</em>. The person who cannot do this is enslaved to anxiety, because they are trying to control what is inherently uncontrollable.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-54">
+      <div class="verse-number">54</div>
+      <div class="verse-translation">"O God, grant me contentment with whatever is decreed for me — ease or hardship, abundance or scarcity."</div>
+      <div class="verse-tag">Acceptance · Ridha</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me make peace with outcomes I did not choose.<br><br>
+        Reliance is releasing control of what lies ahead. Acceptance is welcoming what has already arrived — especially when it is unwelcome. The person who can say <em>I did not choose this, and yet I will meet it fully</em> has developed something very close to unbreakable inner stability. 
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-55">
+      <div class="verse-number">55</div>
+      <div class="verse-translation">"O God, protect me from despair when things go against me, and from arrogance when they go in my favour."</div>
+      <div class="verse-tag">Not Despairing</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Keep me balanced at both ends — when life is going badly and when it is going well.<br><br>
+        These are the two great threats to a stable character. In difficulty: the collapse into hopelessness. In success: the swelling into pride. Misfortune tests whether your foundation is real. Success tests whether your character is genuine.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-56">
+      <div class="verse-number">56</div>
+      <div class="verse-translation">"O God, in times of uncertainty, let my heart remain settled — not falsely certain, but genuinely at peace."</div>
+      <div class="verse-tag">Certainty in Darkness</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> When I cannot see the way forward, do not let that darkness become panic.<br><br>
+        Most of life's most important moments involve periods of genuine not-knowing. The person who can hold this space with composure is someone others will naturally turn to in storms. That quality begins with cultivating it privately, in small uncertainties.
+      </div>
+    </div>
+
+    <!-- THEME 14 -->
+    <div class="theme-header">
+      <div class="section-label">Part Fourteen</div>
+      <h3>Hypocrisy — The Gap Between What We Profess and How We Live</h3>
+    </div>
+
+    <div class="verse-card" id="verse-57">
+      <div class="verse-number">57</div>
+      <div class="verse-translation">"O God, purify me from the hypocrisy of speaking of goodness while living otherwise."</div>
+      <div class="verse-tag">Hypocrisy</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let my words and my life match each other.<br><br>
+        Hypocrisy is often the slow drift between the values we articulate and the values we actually enact. The question is not whether the gap exists — it does, in everyone — but whether we are honest about it and working to close it.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-58">
+      <div class="verse-number">58</div>
+      <div class="verse-translation">"O God, let me not apply my values selectively — holding others to standards I exempt myself from."</div>
+      <div class="verse-tag">Consistency in Principle</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be as demanding of myself as I am of others — or as forgiving of others as I am of myself.<br><br>
+        This is a common form of moral inconsistency: we hold others to strict account for failings we excuse in ourselves. Judge yourself as you would judge a stranger. Forgive others as readily as you forgive yourself.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-59">
+      <div class="verse-number">59</div>
+      <div class="verse-translation">"O God, let me not speak of virtues I have not yet earned the right to speak of."</div>
+      <div class="verse-tag">Walking the Talk</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me be slower to preach and faster to practice.<br><br>
+        There is a particular kind of hollowness in advice that comes from someone who has not lived what they are prescribing. The most persuasive argument for any virtue is a life that demonstrates it quietly, without announcement.
+      </div>
+    </div>
+
+    <!-- THEME 15 -->
+    <div class="theme-header">
+      <div class="section-label">Part Fifteen</div>
+      <h3>Light & the Path — Clarity, Guidance & Choosing Rightly</h3>
+    </div>
+
+    <div class="verse-card" id="verse-60">
+      <div class="verse-number">60</div>
+      <div class="verse-translation">"O God, fill my heart with light — so that I may see things as they truly are, not as my desires would have them."</div>
+      <div class="verse-tag">Illumination</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let my perception be clear, not distorted by what I want to see.<br><br>
+        We do not see the world as it is. We see it as we are. Our hopes, fears, wounds, and desires all act as filters on reality. A heart filled with inner clarity begins to see more truly.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-61">
+      <div class="verse-number">61</div>
+      <div class="verse-translation">"O God, grant me the strength to choose what is right even when it is costly, and what is true even when it is unpopular."</div>
+      <div class="verse-tag">Choosing Right When It Is Hard</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let me not be ruled by what is convenient or what will make me liked.<br><br>
+        The test of character is never when the right choice is also the easy one. It is in the moments when doing right requires real sacrifice. 
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-62">
+      <div class="verse-number">62</div>
+      <div class="verse-translation">"O God, do not let me be led by my desires in matters where my principles should guide me."</div>
+      <div class="verse-tag">Not Following Desire</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Protect me from the kind of thinking that dresses up what I want to do as what I should do.<br><br>
+        The person who has decided what they want to do will often construct a justification that looks principled from the outside. The antidote is simply to ask: <em>Am I reasoning toward this, or from it?</em>
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-63">
+      <div class="verse-number">63</div>
+      <div class="verse-translation">"O God, make me steadfast in what is right when others waver, and steady in what is true when fashions change."</div>
+      <div class="verse-tag">Steadfastness</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Give me the kind of stability that does not depend on what is currently popular.<br><br>
+        Every era has its dominant opinions, and every era has been wrong about important things. Steadfastness is not stubbornness; it is holding firm under social pressure while remaining genuinely open to truth.
+      </div>
+    </div>
+
+    <!-- THEME 16 -->
+    <div class="theme-header">
+      <div class="section-label">Part Sixteen</div>
+      <h3>Pure Provision — How We Earn, Consume & Sustain Ourselves</h3>
+    </div>
+
+    <div class="verse-card" id="verse-64">
+      <div class="verse-number">64</div>
+      <div class="verse-translation">"O God, provide for me through lawful and honourable means — and protect me from gaining anything through deception or injustice."</div>
+      <div class="verse-tag">Pure Livelihood</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let how I earn my living be as clean as what I do with it.<br><br>
+        Ethics does not begin at the point of spending or giving — it begins at the point of earning. A life built on dishonest income cannot be straightened out downstream, however generously it is shared.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-65">
+      <div class="verse-number">65</div>
+      <div class="verse-translation">"O God, let me neither hoard what I have been given, nor squander it carelessly."</div>
+      <div class="verse-tag">Moderation in Consumption</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Help me find the middle path between miserliness and waste.<br><br>
+        Both extremes are failures of stewardship. Every resource — money, time, energy, talent, attention — can be managed wisely or wasted. Moderation is the intelligent, intentional use of what you have been given.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-66">
+      <div class="verse-number">66</div>
+      <div class="verse-translation">"O God, when provision comes to me, let me receive it with genuine gratitude — not as my entitlement, but as a gift."</div>
+      <div class="verse-tag">Gratitude in Receiving</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Remind me not to take abundance for granted.<br><br>
+        Entitlement is the feeling that what we receive is owed to us. The entitled person is permanently disappointed. The person who receives even ordinary things as gifts has access to a deep, ordinary happiness.
+      </div>
+    </div>
+
+    <!-- THEME 17 -->
+    <div class="theme-header">
+      <div class="section-label">Part Seventeen</div>
+      <h3>Legacy — Being a Positive Example & What We Owe the Future</h3>
+    </div>
+
+    <div class="verse-card" id="verse-67">
+      <div class="verse-number">67</div>
+      <div class="verse-translation">"O God, make me a good example for those who come after me — through my conduct, not merely my words."</div>
+      <div class="verse-tag">Being an Example</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let the life I live be something worth pointing to.<br><br>
+        The most powerful form of teaching has always been demonstration. Your character is your longest-lasting contribution.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-68">
+      <div class="verse-number">68</div>
+      <div class="verse-translation">"O God, let me not leave behind a world worse than the one I found — and if I can, let me leave it better."</div>
+      <div class="verse-tag">Responsibility to the Next Generation</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Consider yourself a temporary steward of what you have been given — people, places, institutions, relationships.<br><br>
+        Stewardship says: I did not create this, I will not keep it forever, and I am responsible for its condition when I hand it on. What state will things be in after you?
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-69">
+      <div class="verse-number">69</div>
+      <div class="verse-translation">"O God, grant me a good reputation — not one built on performance, but one that is earned through consistent character."</div>
+      <div class="verse-tag">Honest Reputation</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Let what people say about me when I am not present be something I have genuinely earned.<br><br>
+        Character is who you actually are. Reputation is what others believe you to be. The goal is not to manage your reputation — it is to have the kind of character that a true reputation would accurately describe.
+      </div>
+    </div>
+
+    <!-- THEME 18 -->
+    <div class="theme-header">
+      <div class="section-label">Part Eighteen</div>
+      <h3>Mortality — Living with Awareness of Finitude</h3>
+    </div>
+
+    <div class="verse-card" id="verse-70">
+      <div class="verse-number">70</div>
+      <div class="verse-translation">"O God, let me not forget my own mortality — and let that remembrance make me more alive, not more fearful."</div>
+      <div class="verse-tag">Remembrance of Death</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Awareness that this life is finite should sharpen it, not darken it.<br><br>
+        When you hold your mortality gently in mind, small irritations lose their sting, small kindnesses become more precious, and the question of what truly matters becomes impossible to avoid. 
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-71">
+      <div class="verse-number">71</div>
+      <div class="verse-translation">"O God, let me prepare for what comes — not in fear, but in readiness — so that I am never caught living a life I have not chosen."</div>
+      <div class="verse-tag">Preparation</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Live in such a way that, if today were your last, you would not be ashamed of how you had spent it.<br><br>
+        This is about the difference between a life lived reactively — drifting from one thing to the next — and a life lived with conscious intention. 
+      </div>
+    </div>
+
+    <!-- THEME 19 -->
+    <div class="theme-header">
+      <div class="section-label">Part Nineteen</div>
+      <h3>Forgiveness & Return — Seeking Repair and Beginning Again</h3>
+    </div>
+
+    <div class="verse-card" id="verse-72">
+      <div class="verse-number">72</div>
+      <div class="verse-translation">"O God, forgive me for what I have done in ignorance, and for what I knew was wrong and did anyway."</div>
+      <div class="verse-tag">Seeking Forgiveness</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> I acknowledge two kinds of failure — the one I could not help, and the one I could.<br><br>
+        This separates the harms done out of genuine ignorance — which deserve compassion — from the harms done with full awareness — which require more than compassion. They require responsibility.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-73">
+      <div class="verse-number">73</div>
+      <div class="verse-translation">"O God, where I have broken something — a trust, a relationship, a promise — grant me the courage to repair it."</div>
+      <div class="verse-tag">Repair</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Acknowledgment without action is incomplete. Let me do the work of repair, not only the words of apology.<br><br>
+        Real repair requires changed behaviour over time, the making of amends where possible, and the willingness to sit in discomfort without demanding immediate forgiveness. It is harder and slower than an apology. It is also the only thing that actually works.
+      </div>
+    </div>
+
+    <div class="verse-card" id="verse-74">
+      <div class="verse-number">74</div>
+      <div class="verse-translation">"O God, let no past failure be so heavy that I cannot begin again — and let no past success be so glorious that I stop trying to grow."</div>
+      <div class="verse-tag">Beginning Again</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> Neither your worst moment nor your best moment is the final word on who you are.<br><br>
+        This offers a release in both directions. For the person carrying shame: you are not defined by what you did. For the person resting on achievement: you are not finished yet. Every day is a legitimate beginning.
+      </div>
+    </div>
+
+    <!-- THEME 20 -->
+    <div class="theme-header">
+      <div class="section-label">Part Twenty</div>
+      <h3>The Closing Circle — Everything Returns to Mercy</h3>
+    </div>
+
+    <div class="verse-card" id="verse-75">
+      <div class="verse-number">75</div>
+      <div class="verse-translation">"O God, bless Muhammad and his Household. Conclude my life with Your pardon, grant me well-being, and let my character be a mercy to those I encounter."</div>
+      <div class="verse-tag">The Final Ask</div>
+      <div class="verse-commentary">
+        <strong>Plain meaning:</strong> The whole point of developing yourself is what you do with that development in the presence of other people.<br><br>
+        This final line is where the supplication closes the circle it opened. Every quality asked for across all seventy-five lines — conviction, patience, sincerity, humility, truthfulness, reliance, forgiveness — was never meant to be a private collection of virtues. It was always in preparation for the moment you meet another human being and can be, to them, something genuinely good. The prayer does not end with the self. It ends with the world. <em>The ultimate measure of your character is what it becomes in the hands of another person who needs it.</em>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="section-label" style="color:rgba(184,151,42,0.6);">The Complete Architecture</div>
+    <h2>A Universal Curriculum of Character</h2>
+    <p>Dua 20 of the Sahifa Sajjadiya maps out a complete inner and outer curriculum — from the visible conduct of daily life, to the hidden diseases of the heart, to the final posture of a life well finished.</p>
+    <p>No matter your background, culture, or belief, these qualities have been recognized across human civilization as the marks of a life well lived. They are not simply commandments. They are invitations.</p>
+    <div class="principles-grid">
+      <a href="#verse-01" class="principle-pill">Conviction</a>
+      <a href="#verse-02" class="principle-pill">Clear Purpose</a>
+      <a href="#verse-03" class="principle-pill">Excellence</a>
+      <a href="#verse-05" class="principle-pill">Community</a>
+      <a href="#verse-12" class="principle-pill">Generosity</a>
+      <a href="#verse-09" class="principle-pill">Dignity</a>
+      <a href="#verse-10" class="principle-pill">Humility</a>
+      <a href="#verse-11" class="principle-pill">Inner Scale</a>
+      <a href="#verse-13" class="principle-pill">Truthfulness</a>
+      <a href="#verse-14" class="principle-pill">Wise Silence</a>
+      <a href="#verse-16" class="principle-pill">Patience</a>
+      <a href="#verse-18" class="principle-pill">Forgiveness</a>
+      <a href="#verse-19" class="principle-pill">Justice</a>
+      <a href="#verse-20" class="principle-pill">Service</a>
+      <a href="#verse-22" class="principle-pill">Gratitude</a>
+      <a href="#verse-21" class="principle-pill">Worldly Detachment</a>
+      <a href="#verse-29" class="principle-pill">Contentment</a>
+      <a href="#verse-34" class="principle-pill">Freedom from Envy</a>
+      <a href="#verse-38" class="principle-pill">Self-Knowledge</a>
+      <a href="#verse-39" class="principle-pill">Sincerity</a>
+      <a href="#verse-44" class="principle-pill">Sound Judgment</a>
+      <a href="#verse-49" class="principle-pill">Honest Self-Accounting</a>
+      <a href="#verse-53" class="principle-pill">Reliance (Tawakkul)</a>
+      <a href="#verse-61" class="principle-pill">Courageous Choice</a>
+      <a href="#verse-75" class="principle-pill">Character as Mercy</a>
+    </div>
+  </section>
+
+</div>
+<!-- END OF GUIDE -->
+
+</body>
+</html>
